@@ -1,0 +1,58 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+
+:root{
+  --bg:#ffffff;
+  --text:#111111;
+  --muted:#666666;
+  --border:#e9e9e9;
+  --soft:#f6f6f6;
+  --radius:18px;
+  --shadow:0 10px 30px rgba(0,0,0,.06);
+  --container:1120px;
+  --accent:#111111;
+  --accent2:#ffffff;
+  --focus: 0 0 0 4px rgba(17,17,17,.10);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: "Poppins", ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.45;
+}
+
+img{max-width:100%; display:block}
+a{color:inherit; text-decoration:none}
+.container{max-width:var(--container); margin:0 auto; padding:24px}
+
+h1,h2,h3{margin:0 0 10px}
+p{margin:0 0 12px}
+.muted{color:var(--muted)}
+.eyebrow{letter-spacing:.08em; text-transform:uppercase; font-size:.78rem; color:var(--muted)}
+
+.section{padding:18px 0 40px}
+.section__head{display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin-bottom:18px}
+.section__head h1{font-size:2rem}
+.section__head h2{font-size:1.4rem}
+
+.narrow{max-width:720px; margin:0 auto}
+.row{display:flex; align-items:center}
+.gap{gap:12px}
+
+.grid{
+  display:grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap:16px;
+}
+@media (max-width: 920px){
+  .grid{grid-template-columns: repeat(2, minmax(0, 1fr));}
+  .section__head{flex-direction:column; align-items:flex-start}
+}
+@media (max-width: 560px){
+  .grid{grid-template-columns: 1fr;}
+}
+
+.link{color:var(--text); text-decoration:underline; text-underline-offset:3px}

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Logowanie</title>
+  <link rel="stylesheet" href="/styles/base.css"/>
+  <link rel="stylesheet" href="/styles/components.css"/>
+  <link rel="stylesheet" href="/styles/pages.css"/>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+<section class="section narrow">
+  <div class="section__head">
+    <h1>Logowanie</h1>
+    <p class="muted">Zaloguj się, żeby złożyć zamówienie i zobaczyć konto.</p>
+  </div>
+
+  <form id="login-form" class="card form">
+    <label>Email<input class="input" name="email" type="email" required></label>
+    <label>Hasło<input class="input" name="password" type="password" required></label>
+    <button class="btn btn--primary" type="submit">Zaloguj</button>
+    <p class="muted">Nie masz konta? <a class="link" href="/register.html">Zarejestruj się</a></p>
+    <p id="login-msg" class="muted"></p>
+  </form>
+</section>
+
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="module" src="/js/app.js"></script>
+  <script type="module" src="/js/pages/login.js"></script>
+</body>
+</html>

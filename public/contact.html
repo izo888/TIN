@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Kontakt</title>
+  <link rel="stylesheet" href="/styles/base.css"/>
+  <link rel="stylesheet" href="/styles/components.css"/>
+  <link rel="stylesheet" href="/styles/pages.css"/>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+<section class="section narrow">
+  <div class="section__head">
+    <h1>Kontakt</h1>
+    <p class="muted">Formularz zapisuje wiadomość w bazie (contact_messages).</p>
+  </div>
+
+  <form id="contact-form" class="card form">
+    <label>Imię<input class="input" name="name" required></label>
+    <label>Email<input class="input" name="email" type="email" required></label>
+    <label>Wiadomość<textarea class="input" name="message" rows="5" required></textarea></label>
+    <button class="btn btn--primary" type="submit">Wyślij</button>
+    <p id="contact-msg" class="muted"></p>
+  </form>
+</section>
+
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="module" src="/js/app.js"></script>
+  <script type="module" src="/js/pages/contact.js"></script>
+</body>
+</html>

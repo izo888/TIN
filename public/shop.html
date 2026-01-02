@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Sklep</title>
+  <link rel="stylesheet" href="/styles/base.css"/>
+  <link rel="stylesheet" href="/styles/components.css"/>
+  <link rel="stylesheet" href="/styles/pages.css"/>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+<section class="section">
+  <div class="section__head">
+    <h1>Sklep</h1>
+    <p class="muted">Filtruj i dodawaj do koszyka.</p>
+  </div>
+
+  <div class="filters">
+    <input id="q" class="input" placeholder="Szukaj..." />
+    <select id="category" class="input">
+      <option value="">Wszystkie kategorie</option>
+    </select>
+    <button id="reset" class="btn btn--ghost">Reset</button>
+  </div>
+
+  <div id="products" class="grid"></div>
+</section>
+
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="module" src="/js/app.js"></script>
+  <script type="module" src="/js/pages/shop.js"></script>
+</body>
+</html>

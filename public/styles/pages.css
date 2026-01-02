@@ -1,0 +1,461 @@
+.hero{
+  display:grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap:18px;
+  padding:22px 0 10px;
+  align-items:stretch;
+}
+.hero__content{padding:16px 0}
+.hero__content h1{font-size:2.4rem; letter-spacing:-.02em}
+.hero__media{display:flex; align-items:center; justify-content:center; padding:14px}
+.hero__img{border-radius: calc(var(--radius) - 6px); width:100%; height:auto}
+@media (max-width: 920px){ .hero{grid-template-columns:1fr} }
+
+.filters{
+  display:grid;
+  grid-template-columns: 1fr 220px 120px;
+  gap:12px;
+  margin-bottom:16px;
+}
+@media (max-width: 700px){ .filters{grid-template-columns:1fr} }
+
+.product{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+@media (max-width: 900px){ .product{grid-template-columns:1fr} }
+
+.product__media{padding:14px}
+.product__info{padding:14px}
+.product__info h1{font-size:2rem}
+.product__desc{margin:10px 0 14px}
+
+.cart .cart__row{
+  display:grid;
+  grid-template-columns: 1fr 120px 120px 44px;
+  gap:10px;
+  align-items:center;
+  padding:12px;
+  border-bottom:1px solid var(--border);
+}
+@media (max-width: 700px){
+  .cart .cart__row{grid-template-columns: 1fr 100px 1fr 44px}
+}
+
+.checkout{
+  display:grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap:16px;
+  align-items:start;
+}
+@media (max-width: 900px){ .checkout{grid-template-columns:1fr} }
+
+.form{padding:16px}
+.form label{display:flex; flex-direction:column; gap:8px; font-weight:600; margin-bottom:12px}
+.form__grid{display:grid; grid-template-columns: 1fr 1fr; gap:12px}
+.form__grid label{margin:0}
+.form__grid label:nth-child(7){grid-column:1 / -1}
+@media (max-width: 700px){ .form__grid{grid-template-columns:1fr} }
+
+.summary{padding:16px}
+.summary__line{display:flex; justify-content:space-between; gap:10px; padding:8px 0; border-bottom:1px dashed var(--border)}
+.summary__total{display:flex; justify-content:space-between; padding-top:14px; font-size:1.1rem}
+.about-layout{
+  display:grid;
+  grid-template-columns: 1.2fr .8fr; /* lewa szersza, prawa węższa */
+  gap:12px;
+  align-items:stretch;
+}
+.about-media{
+  padding:14px;
+}
+
+.about-media img{
+  width:100%;
+  height:auto;
+  border-radius: calc(var(--radius) - 6px);
+  display:block;
+}
+
+/* Mobile: jedna kolumna */
+@media (max-width: 900px){
+  .about-layout{ grid-template-columns: 1fr; }
+}
+/* tylko na stronie O nas */
+.about-layout .prose{
+  padding: 28px;          /* więcej miejsca dookoła tekstu */
+  padding-bottom: 44px;   /* extra przestrzeń pod tekstem */
+}
+.banner{
+  position: relative;
+  width: 100%;
+  min-height: 420px;
+  display: grid;
+  align-items: center;
+
+  /* obraz tła */
+  background-image: var(--banner-img);
+  background-size: cover;
+  background-position: center;
+}
+
+.banner__overlay{
+  position: absolute;
+  inset: 0;
+  /* przyciemniamy żeby tekst był czytelny */
+  background: linear-gradient(
+    180deg,
+    rgba(0,0,0,.35),
+    rgba(0,0,0,.35)
+  );
+}
+
+.banner__content{
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  color: white;
+  padding: 80px 24px; /* oddech */
+}
+
+.banner__content h1{
+  font-size: clamp(1.8rem, 3.2vw, 3rem);
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+}
+
+.banner__btn{
+  border-color: rgba(255,255,255,.7);
+  color: white;
+  background: transparent;
+}
+
+.banner__btn:hover{
+  background: rgba(255,255,255,.12);
+}
+
+@media (max-width: 560px){
+  .banner{ min-height: 320px; }
+  .banner__content{ padding: 60px 18px; }
+}
+/* żeby sekcja była na pełną szerokość nawet wewnątrz .container */
+.fullbleed{
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+}
+
+/* split section */
+.split{
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  min-height: 560px;
+  background: #f7f5f6;
+}
+
+.split__media{
+  overflow: hidden;
+}
+.split__media img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.split__content{
+  position: relative;
+  padding: 64px 56px;
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 10px;
+}
+
+/* delikatna ozdoba (opcjonalnie) */
+.split__content::after{
+  content:"";
+  position: absolute;
+  right: 10%;
+  bottom: 8%;
+  width: 280px;
+  height: 180px;
+  background: url("/assets/leaf.svg") no-repeat center / contain;
+  opacity: .18;
+  pointer-events: none;
+}
+
+.split__icon{
+  color: #6f6a6c;
+  margin-bottom: 6px;
+}
+
+.split__eyebrow{
+  margin: 0;
+  font-weight: 600;
+  color: #6f6a6c;
+  letter-spacing: .02em;
+}
+
+.split__title{
+  margin: 6px 0 10px;
+  font-size: clamp(2rem, 3.3vw, 3.2rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.split__text{
+  max-width: 520px;
+  color: #444;
+  line-height: 1.7;
+  margin: 0 0 18px;
+}
+
+/* różowy przycisk jak na screenie */
+.btn--pink{
+  background: #e46acb;
+  border-color: #e46acb;
+  color: #fff;
+}
+.btn--pink:hover{
+  filter: brightness(.96);
+}
+
+/* responsive */
+@media (max-width: 980px){
+  .split{ grid-template-columns: 1fr; }
+  .split__content{ padding: 40px 24px; }
+  .split{ min-height: auto; }
+  .split__content::after{ right: 6%; width: 220px; height: 140px; }
+}
+.split{
+  margin-top: 50px;   /* odstęp od banera */
+}
+.features{
+  padding: 60px 0;
+  background: radial-gradient(1200px 400px at 50% 0%, rgba(0,0,0,.35), rgba(0,0,0,.0)),
+              linear-gradient(180deg, #611b31, #351822);
+}
+
+.features__grid{
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.feature-card{
+  background: #000;
+  color: #fff;
+  border-radius: 14px;
+  padding: 26px 28px;
+  box-shadow: 0 20px 40px rgba(0,0,0,.25);
+  min-height: 130px;
+
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.feature-card__icon{
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  color: #e46acb;          /* ten róż jak przycisk */
+  background: rgba(228,106,203,.10);
+  font-size: 18px;
+}
+
+.feature-card h3{
+  margin: 0 0 8px;
+  font-size: 1.15rem;
+  line-height: 1.15;
+}
+
+.feature-card p{
+  margin: 0;
+  color: rgba(255,255,255,.82);
+  line-height: 1.5;
+}
+
+/* responsywność */
+@media (max-width: 980px){
+  .features__grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px){
+  .features__grid{ grid-template-columns: 1fr; }
+}
+.bestsellers{ padding-top: 40px; }
+
+.bestsellers__head{
+  text-align: center;
+  margin-bottom: 22px;
+}
+.bestsellers__title{
+  font-size: clamp(2.2rem, 4.2vw, 3.2rem);
+  letter-spacing: -0.02em;
+  margin: 0 0 10px;
+}
+.bestsellers__icon{
+  color: #444;
+  opacity: .7;
+  font-size: 28px;
+}
+
+/* grid 4 jak na screenie */
+.bestsellers__grid{
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 26px;
+  align-items: start;
+}
+
+@media (max-width: 1050px){
+  .bestsellers__grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px){
+  .bestsellers__grid{ grid-template-columns: 1fr; }
+}
+
+/* karta bestsellera (bardziej “WP vibe”) */
+/* BESTSELLER cards: równe przyciski i lżejsza typografia */
+.bestsellers__grid{
+  align-items: stretch; /* ważne */
+}
+
+.bcard{
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+}
+
+.bcard__img{
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--soft);
+}
+
+/* etykieta */
+.bcard__tag{
+  font-size: .85rem;
+  color: #8a8a8a;
+  margin-top: 6px;
+  font-weight: 400;
+}
+
+/* nazwa: max 2 linie + stała wysokość, żeby karty się wyrównały */
+.bcard__name{
+  margin: 0;
+  font-weight: 600;       /* było za grubo */
+  line-height: 1.25;
+  max-width: 92%;
+  min-height: 3.1em;      /* ~2 linie */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* cena */
+.bcard__price{
+  font-weight: 600;       /* lżej */
+  margin: 2px 0 8px;
+}
+
+/* przycisk zawsze na dole */
+.bcard .btn{
+  margin-top: auto;       /* klucz do wyrównania */
+  width: min(320px, 100%);
+}
+
+/* opcjonalnie: trochę mniej „puchaty” */
+.btn--hotpink{
+  font-weight: 600;
+  letter-spacing: .01em;
+}
+
+
+/* różowy przycisk jak na screenie */
+.btn--hotpink{
+  background: #ff00a8;
+  border-color: #ff00a8;
+  color: #fff;
+  border-radius: 10px;
+  padding: 14px 16px;
+  justify-content: center;
+}
+.btn--hotpink:hover{ filter: brightness(.95); }
+.catsec{
+  padding-top: 10px;
+}
+
+.catsec__head{
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.catsec__title{
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.catsec__panel{
+  background: #f6f4f5;
+  border-radius: 18px;
+  padding: 22px;
+}
+
+/* 3 kolumny (bo masz 3 kategorie) */
+.catsec__grid{
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+@media (max-width: 980px){
+  .catsec__grid{ grid-template-columns: 1fr; }
+}
+
+.catcard{
+  background: #fff;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  text-align: center;
+  padding-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+
+.catcard__img{
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+  background: var(--soft);
+}
+
+.catcard__name{
+  margin: 16px 12px 14px;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  font-weight: 800;
+}
+
+.catcard__btn{
+  margin: 0 auto;
+  width: 170px;
+  justify-content: center;
+  border-radius: 10px;
+}
+
+

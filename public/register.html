@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Rejestracja</title>
+  <link rel="stylesheet" href="/styles/base.css"/>
+  <link rel="stylesheet" href="/styles/components.css"/>
+  <link rel="stylesheet" href="/styles/pages.css"/>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+<section class="section narrow">
+  <div class="section__head">
+    <h1>Rejestracja</h1>
+    <p class="muted">Proste konto: imię, email, hasło.</p>
+  </div>
+
+  <form id="register-form" class="card form">
+    <label>Imię<input class="input" name="name" required></label>
+    <label>Email<input class="input" name="email" type="email" required></label>
+    <label>Hasło (min 6 znaków)<input class="input" name="password" type="password" required></label>
+    <button class="btn btn--primary" type="submit">Utwórz konto</button>
+    <p class="muted">Masz konto? <a class="link" href="/login.html">Zaloguj się</a></p>
+    <p id="register-msg" class="muted"></p>
+  </form>
+</section>
+
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="module" src="/js/app.js"></script>
+  <script type="module" src="/js/pages/register.js"></script>
+</body>
+</html>

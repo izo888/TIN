@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Zamówienie</title>
+  <link rel="stylesheet" href="/styles/base.css"/>
+  <link rel="stylesheet" href="/styles/components.css"/>
+  <link rel="stylesheet" href="/styles/pages.css"/>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+<section class="section">
+  <div class="section__head">
+    <h1>Złożenie zamówienia</h1>
+    <p class="muted">Wymagane logowanie. Zamówienie zapisuje się w bazie.</p>
+  </div>
+
+  <div class="checkout">
+    <form id="checkout-form" class="card form">
+      <h2>Dane dostawy</h2>
+      <div class="form__grid">
+        <label>Imię i nazwisko<input class="input" name="fullName" required></label>
+        <label>Telefon<input class="input" name="phone" required></label>
+        <label>Adres (linia 1)<input class="input" name="address1" required></label>
+        <label>Adres (linia 2)<input class="input" name="address2"></label>
+        <label>Miasto<input class="input" name="city" required></label>
+        <label>Kod pocztowy<input class="input" name="postalCode" required></label>
+        <label>Uwagi<textarea class="input" name="notes" rows="3"></textarea></label>
+      </div>
+      <button class="btn btn--primary" type="submit">Złóż zamówienie</button>
+      <p id="checkout-msg" class="muted"></p>
+    </form>
+
+    <aside class="card summary">
+      <h2>Podsumowanie</h2>
+      <div id="summary"></div>
+      <div class="summary__total">
+        <span>Razem</span>
+        <strong id="total"></strong>
+      </div>
+    </aside>
+  </div>
+</section>
+
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="module" src="/js/app.js"></script>
+  <script type="module" src="/js/pages/checkout.js"></script>
+</body>
+</html>
